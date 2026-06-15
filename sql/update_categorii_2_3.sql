@@ -1,0 +1,7 @@
+-- =====================================================
+-- ATENTIE: nu folosi acest fisier!
+-- Foloseste sql/update_v2.sql in loc.
+-- =====================================================
+-- Acest fisier este o varianta veche cu nume diferite de coloane
+-- si ar provoca conflicte cu update_v2.sql.
+-- =====================================================

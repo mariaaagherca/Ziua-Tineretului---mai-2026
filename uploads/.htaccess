@@ -1,0 +1,12 @@
+# Permite servirea fisierelor (imagini)
+# dar blocheaza executia oricarui script PHP din acest folder.
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|jsp|asp|sh|bat)$">
+    Require all denied
+</FilesMatch>
+
+# Permite imagini si videoclipuri
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|heic|mp4|mov|avi|webm|3gp|mkv|m4v)$">
+    Require all granted
+</FilesMatch>
+
+Options -Indexes

@@ -1,0 +1,50 @@
+# =====================================================
+# .htaccess pentru Ziua Tineretului
+# =====================================================
+
+# Forteaza UTF-8
+AddDefaultCharset UTF-8
+
+# Activam pretty error pages doar daca PHP raporteaza
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Blocheaza accesul la fisiere sensibile
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+# Blocheaza accesul direct la fisierele PHP din includes/parts
+RewriteEngine On
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^parts/    - [F,L]
+
+# Cache asset-uri
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
+
+# Limite upload marite pentru videoclipuri (Cat. 3 - task 6)
+# Daca hostingul nu permite php_value, seteaza din DirectAdmin -> PHP Settings
+<IfModule mod_php.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 105M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 105M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 100M
+    php_value post_max_size 105M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
